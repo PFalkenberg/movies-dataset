@@ -8,9 +8,15 @@ st.set_page_config(page_title="Teater Totters", page_icon="🐮")
 st.title("🐮 Teater Totters")
 st.write(
     """
-    Guild Data Visualizer
+    Guild Data Visualizer!
     """
 )
+hide_github_icon = """
+#GithubIcon {
+  visibility: hidden;
+}
+"""
+st.markdown(hide_github_icon, unsafe_allow_html=True)
 
 
 # Load the data from a CSV. We're caching this so it doesn't reload every time the app
@@ -61,7 +67,7 @@ chart = (
     alt.Chart(df_chart)
     .mark_line()
     .encode(
-        x=alt.X("Date:N", title="Date"),
+        x=alt.X("Date:T", title="Date"),
         y=alt.Y("gross:Q", title="Total Experience"),
         color="Name:N",
     )
